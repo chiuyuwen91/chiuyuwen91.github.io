@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naomi Chiu</title>
+<meta name="claude:search" content="Personal portfolio of Naomi Chiu, an ML engineer building and evaluating language-model systems for mental health and finance. Dark warm page with a portrait, a role timeline, project cards with tags, teaching and papers. Has a light and dark toggle.">
+<meta name="description" content="Naomi Chiu, ML engineer. I build language-model systems for mental health and finance, and I report how well they actually work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fc; --card:#ffffff; --card2:#e8eefa; --ink:#12203f; --muted:#52627f; --line:#d5deef; --accent:#2c5fd6; --gold:#6a52d4; --accent-ink:#ffffff; --g1:rgba(44,95,214,.14); --g2:rgba(120,100,230,.10);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:light;
+}
+:root[data-theme="dark"]{--bg:#0c1730;--card:#13224a;--card2:#1b2d5c;--ink:#f6f2ea;--muted:#a9b7d3;--line:#273a6b;--accent:#86b3ff;--gold:#b8a6ff;--accent-ink:#0a1530;--g1:rgba(90,140,255,.22);--g2:rgba(150,130,255,.16);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{position:relative;overflow-x:hidden;margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;left:0;right:0;top:0;height:1000px;background:radial-gradient(620px 420px at 88% 12%,var(--g1),transparent 70%),radial-gradient(520px 380px at 4% 4%,var(--g2),transparent 70%);pointer-events:none;z-index:-1}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:1.5px}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav b{font-family:var(--serif);font-size:20px;font-weight:600}
+nav .r{display:flex;align-items:center;gap:22px;font-size:15px}
+nav .r a{text-decoration:none;color:var(--muted)}
+nav .r a:hover{color:var(--ink)}
+.tg{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;line-height:1}
+@media (max-width:620px){nav .r .l{display:none}}
+
+.hero{padding:70px 24px 80px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:54px;align-items:center}
+@media (max-width:800px){.hero{grid-template-columns:1fr;gap:34px;padding:34px 24px 60px}.pt{order:-1;max-width:190px;margin-right:16px}.pf .m{font-size:70px}}
+.kick{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,8vw,84px);line-height:1;letter-spacing:-.03em;margin-top:22px}
+.tag{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3.2vw,32px);line-height:1.25;letter-spacing:-.01em;margin-top:18px}
+.tag em{color:var(--gold);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gold) 45%,transparent);text-decoration-thickness:2px;text-underline-offset:6px}
+.lead{color:var(--muted);margin-top:18px;max-width:32em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.btn.p{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 75%,#b9a4ff));color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{color:inherit;border-color:var(--accent)}
+.btn.p:hover{color:var(--accent-ink);filter:brightness(1.06)}
+.soc{display:flex;gap:22px;margin-top:22px;font-size:15px;color:var(--muted)}
+.pt{position:relative;justify-self:end;width:100%;max-width:330px}
+.pt::before{content:"";position:absolute;inset:20px -16px -20px 16px;border-radius:30px;background:linear-gradient(135deg,var(--accent),#b9a4ff);opacity:.45;z-index:0}
+.pf{z-index:1;position:relative;aspect-ratio:4/5;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);border-radius:28px;overflow:hidden;background:var(--card2);border:1px solid var(--line);padding:0}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf .m{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:110px;color:var(--accent)}
+
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.proof .wrap{display:flex;gap:10px 34px;flex-wrap:wrap;justify-content:center;padding-top:18px;padding-bottom:18px;font-size:15px;color:var(--muted)}
+.proof b{color:var(--ink);font-weight:600}
+
+section{padding:84px 0 20px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,5vw,50px);letter-spacing:-.025em;line-height:1.08;margin-top:10px}
+.sub{color:var(--muted);margin-top:12px;max-width:36em}
+.head{margin-bottom:34px}
+
+.proj{display:grid;gap:18px}
+.card{background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--card) 88%,var(--accent)));border:1px solid var(--line);border-radius:22px;padding:28px;transition:border-color .18s,transform .18s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.card .k{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-family:var(--serif);font-weight:600;font-size:clamp(23px,3vw,29px);letter-spacing:-.015em;line-height:1.2;margin-top:8px}
+.card p{color:var(--muted);margin-top:10px;max-width:42em}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills span{font-size:13.5px;border:1px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:3px 13px}
+.card .go{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.pre{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 10px;white-space:nowrap}
+
+.tl{position:relative;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:201px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.ev{display:grid;grid-template-columns:176px 48px minmax(0,1fr);align-items:start;padding:20px 0}
+.ev time{font-size:13px;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;color:var(--muted);padding-top:6px;font-weight:600}
+.ev i{width:10px;height:10px;border-radius:50%;background:var(--accent);margin:12px 0 0 20px;position:relative;z-index:1;box-shadow:0 0 0 5px var(--bg)}
+.ev h3{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.01em;line-height:1.25}
+.ev .o{color:var(--muted);margin-top:2px}
+.ev p{color:var(--muted);margin-top:8px;font-size:16px;max-width:38em}
+@media (max-width:640px){.tl::before{left:5px}.ev{grid-template-columns:12px minmax(0,1fr);column-gap:16px}.ev time{grid-column:2;padding:0}.ev i{grid-column:1;grid-row:1/3;margin:6px 0 0}.ev div{grid-column:2}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.big{font-family:var(--serif);font-size:clamp(54px,8vw,80px);line-height:1;color:var(--gold);letter-spacing:-.03em}
+.small{font-size:14px;color:var(--muted);margin-top:16px}
+.pub{padding:14px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15.5px}
+.pub:first-of-type{border-top:0;padding-top:4px}
+.pub b{display:block;color:var(--ink);font-weight:600}
+
+footer{margin-top:84px;border-top:1px solid var(--line);background:var(--card)}
+footer .wrap{padding-top:70px;padding-bottom:80px}
+footer h2{max-width:13em;margin-top:0}
+footer h2 em{color:var(--gold)}
+footer .btns{margin-top:30px}
+footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:800px){.pt{max-width:180px;margin-right:16px}.pf .m{font-size:64px}}
+
+/* fashion editorial layer */
+h1{font-size:clamp(44px,6.6vw,80px);line-height:1;white-space:nowrap;letter-spacing:-.045em;font-weight:600;margin-top:26px}
+h1 em{font-weight:400;font-style:italic;color:var(--accent);letter-spacing:-.04em}
+.kick{border:0;background:none;padding:0;color:var(--muted);font-weight:500;letter-spacing:.22em;font-size:12px}
+.kick::before{content:"";display:inline-block;width:44px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+.tag{font-size:clamp(19px,2.2vw,24px);font-weight:400;max-width:30em;margin-top:26px}
+.btn{border-radius:999px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;background:transparent}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{color:var(--bg);filter:none;background:var(--accent);border-color:var(--accent)}
+.pf{border-radius:999px 999px 6px 6px}
+.pt::before{border-radius:999px 999px 6px 6px;inset:18px -14px -18px 14px;opacity:.5}
+.pf .m{font-size:130px}
+.pf img{object-position:55% 40%}
+.mq{overflow:hidden;border-top:1px solid var(--line);padding:20px 0;white-space:nowrap}
+.mqt{display:inline-flex;gap:0;animation:mq 38s linear infinite}
+.mqt span{font-family:var(--serif);font-style:italic;font-size:clamp(28px,4.5vw,52px);color:var(--ink);padding:0 34px;letter-spacing:-.02em}
+.mqt span::after{content:"\2726";font-style:normal;font-size:.5em;color:var(--gold);margin-left:68px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.proof{background:none;border-top:1px solid var(--line);margin-top:20px;border-bottom:0}
+.proof .wrap{justify-content:flex-start;gap:12px 44px;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+section{padding:110px 0 20px}
+.head{border-top:1px solid var(--line);padding-top:22px;margin-bottom:46px;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:8px 40px}
+.head .eyebrow{grid-row:1/3;color:var(--gold);font-weight:500;letter-spacing:.22em}
+.head h2{margin-top:0;font-size:clamp(30px,4.2vw,50px);font-weight:400;letter-spacing:-.035em;line-height:1}
+.head .sub{margin-top:6px}
+@media (max-width:700px){.head{grid-template-columns:1fr}.head .eyebrow{grid-row:auto}}
+.proj{counter-reset:p;gap:0}
+.proj .card{counter-increment:p;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:38px 0;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);column-gap:40px;align-items:start;transform:none}
+.proj .card:last-child{border-bottom:1px solid var(--line)}
+.proj .card:hover{border-color:var(--line);transform:none}
+.proj .card:hover h3{color:var(--accent)}
+.proj .card .top,.proj .card h3{grid-column:1}
+.proj .card h3{margin-top:10px;font-size:clamp(26px,3.2vw,38px);font-weight:500}
+.proj .card h3::before{content:counter(p,decimal-leading-zero);display:block;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold);margin-bottom:10px;letter-spacing:.1em}
+.proj .card p,.proj .card .pills,.proj .card .go{grid-column:2}
+.proj .card p{grid-row:1/span 3;margin-top:0;font-size:17px}
+.proj .card .pills{grid-row:4}
+.proj .card .go{grid-row:5}
+.proj .card .top{flex-direction:row;justify-content:flex-start;gap:14px}
+@media (max-width:760px){.proj .card{grid-template-columns:1fr}.proj .card .top,.proj .card h3,.proj .card p,.proj .card .pills,.proj .card .go{grid-column:1;grid-row:auto}.proj .card p{margin-top:12px}}
+.card{border-radius:10px}
+.ev h3{font-weight:500}
+footer h2{font-size:clamp(34px,5.6vw,68px);font-weight:400;letter-spacing:-.04em;line-height:.98;max-width:11em}
+footer .eyebrow{letter-spacing:.22em;color:var(--gold)}
+.proj .card .top,.proj .card h3,.proj .card p,.proj .card .pills,.proj .card .go{grid-column:auto;grid-row:auto}
+.proj .card .l,.proj .card .r{min-width:0}
+.proj .card .r p{margin-top:0}
+.proj .card h3{font-size:clamp(25px,2.8vw,34px)}
+@media (max-width:760px){.proj .card .r{margin-top:14px}}
+.herobg{position:relative;background-image:linear-gradient(90deg,var(--ov1) 0%,var(--ov2) 52%,var(--ov3) 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%),url("sky.jpg");background-size:cover;background-position:center;background-color:var(--bg)}
+:root{--ov1:rgba(243,246,252,.93);--ov2:rgba(243,246,252,.70);--ov3:rgba(243,246,252,.18)}
+:root[data-theme="dark"]{--ov1:rgba(10,20,44,.93);--ov2:rgba(10,20,44,.66);--ov3:rgba(10,20,44,.12)}
+@media (max-width:800px){:root[data-theme="dark"]{--ov1:rgba(10,20,44,.78);--ov2:rgba(10,20,44,.78);--ov3:rgba(10,20,44,.6)}:root{--ov1:rgba(243,246,252,.85);--ov2:rgba(243,246,252,.85);--ov3:rgba(243,246,252,.6)}}
+.pt::before{opacity:.55}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Naomi Chiu</b><div class="r"><a class="l" href="#work">Work</a><a class="l" href="#experience">Experience</a><a class="l" href="#teaching">Teaching</a><a href="#contact">Contact</a><button class="tg" id="tg" aria-label="Switch between light and dark mode" title="Light or dark">&#9680;</button></div></div></nav>
+
+<main>
+<div class="herobg"><div class="wrap hero">
+  <div>
+    <span class="kick">ML engineer &middot; Santa Clara, CA</span>
+    <h1>Naomi <em>Chiu</em></h1>
+    <p class="tag">I build language-model systems for mental health and finance, and <em>I report how well they actually work.</em></p>
+    <p class="lead">I work on AI that talks with people when the stakes are high.</p>
+    <div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn" href="mailto:chiuyuwen91@gmail.com">Get in touch</a></div>
+    <div class="soc"><a href="https://www.linkedin.com/in/naomi-yu-wen-chiu-27ba3991/">LinkedIn</a><a href="https://github.com/chiuyuwen91">GitHub</a><a href="mailto:chiuyuwen91@gmail.com">Email</a></div>
+  </div>
+  <div class="pt">
+    <!-- photo.jpg and sky.jpg must sit next to this index.html -->
+    <div class="pf"><span class="m" aria-hidden="true">N</span><img src="photo.jpg" alt="Portrait of Naomi Chiu" onerror="this.remove()"></div>
+  </div>
+</div>
+</div>
+<div class="proof"><div class="wrap">
+  <span><b>3rd of 12</b> teams, CLEF 2026 FinMMEval</span>
+  <span><b>3</b> papers at CLEF</span>
+  <span><b>100+</b> students taught</span>
+</div></div>
+
+<section id="work"><div class="wrap">
+  <div class="head"><div class="eyebrow">Selected work</div><h2>Things I have built and studied</h2><p class="sub">Each one is about measuring whether a system really works.</p></div>
+  <div class="proj">
+    <article class="card"><div class="l">
+      <div class="top"><span class="k">Lead ML engineer</span><span class="pre">pre-launch</span></div>
+      <h3>A crisis detector for teens</h3></div><div class="r">
+      <p>A three-stage system that flags teen crisis posts quickly and cheaply, built for California's SB 243. Keyword rules run first, a BERT classifier second, and a large language model is the fallback. Tested on held-out posts with confidence intervals and red-teamed with adversarial prompts.</p>
+      <div class="pills"><span>Keyword rules</span><span>BERT</span><span>LLM fallback</span><span>AWS Lambda</span><span>SageMaker</span><span>DynamoDB</span><span>GitHub Actions</span></div>
+    </div></article>
+    <article class="card"><div class="l">
+      <div class="top"><span class="k">Solo author &middot; CLEF 2026</span></div>
+      <h3>Financial questions in many languages</h3></div><div class="r">
+      <p>Answering financial questions across languages, with prompting that depends on the type of question. Third of 12 teams, and a Special Recognition Award.</p>
+      <div class="pills"><span>Multilingual QA</span><span>Prompting</span><span>LLM</span><span>Python</span></div>
+      <a class="go" href="https://ceur-ws.org/Vol-4283/paper190.pdf">Read the paper</a>
+    </div></article>
+    <article class="card"><div class="l">
+      <div class="top"><span class="k">Solo author &middot; CLEF 2026</span></div>
+      <h3>Knowing when to raise the alert</h3></div><div class="r">
+      <p>A learned stopping policy with a sustained confidence gate. It decides when the system has read enough posts to flag early signs of depression, without raising the alarm too soon.</p>
+      <div class="pills"><span>Early detection</span><span>Stopping policy</span><span>NLP</span><span>Python</span></div>
+      <a class="go" href="https://ceur-ws.org/Vol-4283/paper122.pdf">Read the paper</a>
+    </div></article>
+    <article class="card"><div class="l">
+      <div class="top"><span class="k">Graduate researcher &middot; HAAG Lab</span></div>
+      <h3>Depression and passive sensing</h3></div><div class="r">
+      <p>Predicting weekly depression worsening from smartphone and Fitbit data. I built and cleaned the dataset and corrected a prior team's evaluation. The way severity tiers are defined can leak information, and baselines with no sensor data can match the full pipeline.</p>
+      <div class="pills"><span>Passive sensing</span><span>Evaluation</span><span>Leakage</span><span>Python</span></div>
+      
+    </div></article>
+    <article class="card"><div class="l"><div class="top"><span class="k">Personal project &middot; public</span></div><h3>Spotting leakage in ML pipelines</h3></div><div class="r">
+      <p>A small public evaluation built with Inspect AI. It tests whether a model can spot train-test leakage in machine learning pipeline code, one of the quiet mistakes that makes results look better than they are. It uses synthetic cases only.</p>
+      <div class="pills"><span>Inspect AI</span><span>Evaluation</span><span>Leakage</span><span>Python</span></div>
+      <a class="go" href="https://github.com/chiuyuwen91/inspect-leakage-eval">See the repo</a>
+    </div></article>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="head"><div class="eyebrow">Experience</div><h2>Where I have worked</h2></div>
+  <div class="tl">
+    <div class="ev"><time>Jun 2026 &ndash; Present</time><i></i><div><h3>Graduate Researcher</h3><div class="o">HAAG Lab, Georgia Tech</div><p>Depression risk from passive sensing, and finding evaluation leaks.</p></div></div>
+    <div class="ev"><time>Sep 2025 &ndash; Present</time><i></i><div><h3>Lead ML Engineer</h3><div class="o">Teen crisis-detection platform, pre-launch</div><p>Cascade design, serverless deployment, testing and red-teaming.</p></div></div>
+    <div class="ev"><time>Aug 2025 &ndash; Present</time><i></i><div><h3>AI/ML Instructor and Teaching Lead</h3><div class="o">X School</div><p>AI and ML curriculum for high school students, with a team of six teaching assistants.</p></div></div>
+    <div class="ev"><time>May 2024 &ndash; Aug 2025</time><i></i><div><h3>AI Prompt Engineer</h3><div class="o">Outlier AI</div><p>RLHF preference data across 1,000+ sessions, adversarial prompts, and three documented failure modes.</p></div></div>
+    <div class="ev"><time>Jul 2023 &ndash; Jul 2024</time><i></i><div><h3>Machine Learning Engineer</h3><div class="o">The West Hogwarts</div><p>A SageMaker blue/green deployment pipeline with an accuracy gate, canary and auto-rollback for 200+ camera devices, and a CLIP and ViT wildlife image project.</p></div></div>
+    <div class="ev"><time>Jan 2021 &ndash; Sep 2021</time><i></i><div><h3>Machine Learning Engineer</h3><div class="o">Akousist AI</div><p>A BERT model built from scratch, pretrained on earnings-call transcripts and fine-tuned for sentiment.</p></div></div>
+    <div class="ev"><time>Jan 2019 &ndash; Dec 2020</time><i></i><div><h3>Machine Learning Engineer</h3><div class="o">AVerMedia</div><p>Production computer vision features for identity recognition and people counting.</p></div></div>
+  </div>
+</div></section>
+
+<section id="teaching"><div class="wrap">
+  <div class="head"><div class="eyebrow">Teaching</div><h2>Teaching AI to high school students</h2></div>
+  <div class="two">
+    <div class="card"><div class="k" style="font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">X School, San Jose</div><h3>Five levels, one lab per class</h3><p>The curriculum runs from gradient descent to Transformers. After every class I build a Colab lab as two notebooks, one for students and one answer key.</p></div>
+    <div class="card"><div class="big">100+</div><p style="margin-top:8px">students so far. 38 reached USAAIO Round 2, 7 reached Round 3, and 3 were selected for Team USA at IOAI.</p><p class="small">These results belong to the students and the whole teaching team.</p></div>
+  </div>
+</div></section>
+
+<section id="papers"><div class="wrap">
+  <div class="head"><div class="eyebrow">Papers</div><h2>Writing</h2></div>
+  <div class="card">
+    <div class="pub"><b>IGT at FinMMEval 2026: Question-Type Prompting with Targeted Extraction for Multilingual Financial QA</b>Chiu, Y. CLEF 2026 Working Notes, CEUR Vol. 4283. Solo author. <a href="https://ceur-ws.org/Vol-4283/paper190.pdf">PDF</a></div>
+    <div class="pub"><b>Snugi-AI-v2 at eRisk 2026: Early Depression Detection via a Learned Stopping Policy with Sustained Confidence Gate</b>Chiu, Y. CLEF 2026 Working Notes, CEUR Vol. 4283. Solo author. <a href="https://ceur-ws.org/Vol-4283/paper122.pdf">PDF</a></div>
+    <div class="pub"><b>DS@GT at eRisk 2025</b>Miyaguchi, A., Guecha, D., Chiu, Y., &amp; Gaur, S. CLEF 2025 Working Notes, CEUR Vol. 4038. <a href="https://ceur-ws.org/Vol-4038/paper_128.pdf">PDF</a></div>
+    <div class="pub"><b>Reviewer</b>CLEF 2026 FinMMEval Lab.</div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="eyebrow">Contact</div>
+  <h2 style="margin-top:10px">Building something people depend on? <em>Let's talk.</em></h2>
+  <div class="btns"><a class="btn p" href="mailto:chiuyuwen91@gmail.com">chiuyuwen91@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/naomi-yu-wen-chiu-27ba3991/">LinkedIn</a><a class="btn" href="https://github.com/chiuyuwen91">GitHub</a></div>
+  <small>Education: M.S. Computer Science (AI), Georgia Institute of Technology, in progress. M.S. Applied Economics, University of San Francisco.</small>
+</div></footer>
+
+<script>
+(function(){
+  var r=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+  r.setAttribute('data-theme','dark');
+  if(location.search.indexOf('theme=light')>-1)r.setAttribute('data-theme','light');
+  if(location.search.indexOf('theme=dark')>-1)r.setAttribute('data-theme','dark');
+  document.getElementById('tg').addEventListener('click',function(){
+    r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
